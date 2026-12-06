@@ -53,7 +53,7 @@ jobs:
           restore-keys: cache-${{ runner.os }}-
         if: ${{ runner.os == 'Windows' }}
   
-      - uses: actions-ext/python/setup@main
+      - uses: actions-ext/python/setup@d8fa97566b70553350d6745e8b0a62db2e3c9cae
         with:
           version: ${{ matrix.python-version }}
   
