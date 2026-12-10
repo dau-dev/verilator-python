@@ -32,8 +32,17 @@ dependencies-macos:
 dependencies-win:
 	choco install cmake curl winflexbison3 ninja unzip zip --no-progress -y
 
+# the CMake build does not fill in the version strings that configure takes
+# from AC_INIT, so the version is written into the header template first
 build-verilator:  ## build verilator
 	git submodule update --init --recursive
+	version="$$(sed -n 's/^AC_INIT(\[Verilator\],\[\(.*\)\],$$/\1/p' src/configure.ac)" && \
+	test -n "$$version" && \
+	sed -i.orig \
+		-e "s/^#define PACKAGE_STRING \"\"/#define PACKAGE_STRING \"Verilator $$version\"/" \
+		-e "s/^#define PACKAGE_VERSION_NUMBER_STRING \"0.000\"/#define PACKAGE_VERSION_NUMBER_STRING \"$${version%% *}\"/" \
+		src/src/config_package.h.in && \
+	grep -q "PACKAGE_STRING \"Verilator $$version\"" src/src/config_package.h.in
 	cmake -B build src $(VERILATOR_CMAKE_ARGS)
 	cmake --build build --config Release -j 3
 	cmake --install build

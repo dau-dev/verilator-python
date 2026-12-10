@@ -1,7 +1,8 @@
 from os import listdir
 from pathlib import Path
+from re import match
 from shutil import which
-from subprocess import check_call
+from subprocess import check_call, check_output
 
 
 class TestEndToEnd:
@@ -20,6 +21,11 @@ class TestEndToEnd:
                 "--help",
             ],
         )
+
+    def test_version(self):
+        # cocotb and other callers read the version number from this line
+        printed = check_output(["verilator-cli", "--version"], text=True)
+        assert match(r"Verilator \d+\.\d{3} ", printed), printed
 
     def test_ff(self):
         root = Path("verilator/tests/module/")
