@@ -17,8 +17,12 @@ def _get_perl() -> str:
 
 @lru_cache(maxsize=1)
 def _get_verilator() -> str:
-    verilator_exe = which("verilator")
-    if not verilator_exe:
+    # this package installs a `verilator` command of its own, so a verilator
+    # installed outside it is found by the `verilator_bin` beside it
+    system_bin = which("verilator_bin")
+    if system_bin:
+        verilator_exe = str(Path(system_bin).with_name("verilator"))
+    else:
         verilator_root = Path(__file__).parent.resolve()
         verilator_exe = str((verilator_root / "bin" / "verilator").resolve())
         environ["VERILATOR_ROOT"] = str(verilator_root.as_posix())

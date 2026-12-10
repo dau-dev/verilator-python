@@ -57,6 +57,7 @@ develop = [
 ]
 
 [project.scripts]
+verilator = "verilator.cli:main"
 verilator-cli = "verilator.cli:main"
 
 [project.urls]

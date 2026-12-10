@@ -11,6 +11,8 @@ Python wrapping/binding for verilator
 
 Wrapper of [verilator](https://github.com/verilator/verilator), distributed via pypi. Includes some extra conveniences.
 
+The package installs the same command under two names, `verilator` and `verilator-cli`.
+
 ```bash
 # Pass-through to verilator
 verilator-cli sv/*.sv --timing --trace --assert --cc -Isv --top-module top --build -j 0 --exe sv/sim_sv.cpp
