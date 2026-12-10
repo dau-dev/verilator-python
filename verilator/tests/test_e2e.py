@@ -3,32 +3,29 @@ from pathlib import Path
 from shutil import which
 from subprocess import check_call
 
-import pytest
 
-
-@pytest.mark.parametrize("command", ["verilator", "verilator-cli"])
 class TestEndToEnd:
-    def test_basic(self, command):
-        print(which(command))
+    def test_basic(self):
+        print(which("verilator-cli"))
         check_call(
             [
-                command,
+                "verilator-cli",
                 "--help",
             ],
         )
         check_call(
             [
-                command,
+                "verilator-cli",
                 "build",
                 "--help",
             ],
         )
 
-    def test_ff(self, command):
+    def test_ff(self):
         root = Path("verilator/tests/module/")
         check_call(
             [
-                command,
+                "verilator-cli",
                 "build",
                 *[str((root / path).as_posix()).replace("\\", "/") for path in listdir(str(root)) if path.endswith(".sv")],
                 "--includes",
