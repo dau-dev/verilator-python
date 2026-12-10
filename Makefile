@@ -41,11 +41,19 @@ build-verilator:  ## build verilator
 copy-verilator:  ## copy verilator to bin
 	rm -rf src build .gitmodules verilator/examples verilator/bin/verilator_ccache_report verilator/bin/verilator_difftree verilator/bin/verilator_gantt verilator/bin/verilator_profcfunc verilator/verilator-config-version.cmake verilator/verilator-config.cmake
 
+# the CMake build leaves the tool names as the build machine's and the option
+# that reads a precompiled header empty
 update-verilator-config:
 	echo "AR = ar" >> verilator/include/verilated.mk
 	echo "CXX = c++" >> verilator/include/verilated.mk
 	echo "LINK = c++" >> verilator/include/verilated.mk
 	echo "PYTHON3 = python" >> verilator/include/verilated.mk
+	echo 'ifneq ($$(findstring clang,$$(shell $$(CXX) --version)),)' >> verilator/include/verilated.mk
+	echo "CFG_CXXFLAGS_PCH_I = -include-pch" >> verilator/include/verilated.mk
+	echo "CFG_GCH_IF_CLANG = .gch" >> verilator/include/verilated.mk
+	echo "else" >> verilator/include/verilated.mk
+	echo "CFG_CXXFLAGS_PCH_I = -include" >> verilator/include/verilated.mk
+	echo "endif" >> verilator/include/verilated.mk
 
 install:  ## install library
 	uv pip install .
